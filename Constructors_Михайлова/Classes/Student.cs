@@ -38,3 +38,4 @@ namespace Constructors_Михайлова.Classes
             return $"{Lastname} {Firstname} {Surname}";
         }
     }
+}

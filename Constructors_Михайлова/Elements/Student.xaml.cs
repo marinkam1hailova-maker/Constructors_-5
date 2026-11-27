@@ -20,9 +20,18 @@ namespace Constructors_Михайлова.Elements
     /// </summary>
     public partial class Student : UserControl
     {
-        public Student()
+        public Student(Classes.Student student)
         {
             InitializeComponent();
+            tb_fio.Content = student.GetFIO();
+            tb_scholarship.Content = student.Scholarship ? "Стипендия: получает" : "Стипендия: не получает";
+            tb_course.Content = $"Курс: {student.Course}";
+            // Студентов получающих стипендию выделить зелёным цветом:
+            if (student.Scholarship == true)
+            {
+                this.Background = new SolidColorBrush(Colors.Green);
+            }
+
         }
     }
 }

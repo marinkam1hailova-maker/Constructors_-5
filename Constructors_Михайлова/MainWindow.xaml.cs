@@ -20,9 +20,39 @@ namespace Constructors_Михайлова
     /// </summary>
     public partial class MainWindow : Window
     {
+        public List<Classes.Student> AllStudent = Classes.RepoStudents.AllStudent();
+        public int Count = 10;
+        public int Step = 0;
+
         public MainWindow()
         {
             InitializeComponent();
+            CreateStudent(Step, Count);
+        }
+
+        public void CreateStudent(int Step, int Count)
+        {
+            for (int Student = Step; Student <  Step +Count; Student++)
+            {
+                if (AllStudent.Count > Student)
+                {
+                    parent.Children.Add(new Elements.Student(AllStudent[Student]));
+                }
+            }
+            this.Step += Count;
+        }
+
+        private void ScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        {
+            ScrollViewer scroll = sender as ScrollViewer;
+            double ParentHeight = parent.ActualHeight;
+            double WindowHeight = scroll.ActualHeight - 20;
+            double DeltaHeight = ParentHeight - WindowHeight;
+
+            if (DeltaHeight - scroll.VerticalOffset < 140)
+            {
+                CreateStudent(Step, Count);
+            }
         }
     }
 }

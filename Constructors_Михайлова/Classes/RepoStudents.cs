@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 
 namespace Constructors_Михайлова.Classes
 {
-    {
         public class RepoStudents
         {
             public static List<Student> AllStudent()
